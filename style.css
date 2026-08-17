@@ -1,0 +1,617 @@
+*{box-sizing:border-box}body{margin:0;background:#080b10;color:#e5e7eb;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.topbar{height:70px;border-bottom:1px solid #1b2330;display:flex;align-items:center;padding:0 max(24px,calc((100% - 1180px)/2));gap:32px;background:#090d13;position:sticky;top:0;z-index:10}.brand{font-weight:800;letter-spacing:1.5px;margin-right:auto}.brand span{color:#e5b84b;font-size:22px;margin-right:8px}nav{display:flex;gap:8px}nav a{padding:10px 14px;border-radius:9px;color:#8d98a8}nav a.active,nav a:hover{background:#141b25;color:#fff}.live{font-size:12px;font-weight:800;letter-spacing:1px}.live i{display:inline-block;width:7px;height:7px;background:#45d483;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #45d483}.container{width:min(1180px,calc(100% - 40px));margin:auto}.hero{padding:58px 0 30px;display:flex;justify-content:space-between;align-items:end}.hero.compact{padding-bottom:18px}.eyebrow{font-size:11px;letter-spacing:2px;color:#8d98a8;margin:0 0 9px;font-weight:800}.hero h1{font-size:36px;margin:0 0 8px}.muted,.sub{color:#8d98a8}.updated{font-size:12px;color:#8d98a8}.updated strong{color:#e5e7eb;margin-left:5px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.panel{background:#0d1219;border:1px solid #1b2330;border-radius:14px}.card{padding:22px}.card-title{font-size:13px;color:#9ca7b7}.price{font-size:29px;font-weight:800;margin-top:10px;letter-spacing:-1px}.sub{font-size:12px;margin-top:4px}.change{font-size:12px;margin-top:14px;font-weight:700}.up{color:#54d68b}.gold{border-color:#55431d;background:linear-gradient(145deg,#17140c,#0d1219)}.panel{margin-top:18px;padding:22px}.panel-head{display:flex;justify-content:space-between;align-items:center}.panel h2{font-size:20px;margin:0}.ranges,.news-toolbar{display:flex;gap:7px}.range,.filter{border:1px solid #26303e;background:#101721;color:#8d98a8;padding:8px 12px;border-radius:8px;cursor:pointer}.range.active,.filter.active{color:#fff;background:#202a38;border-color:#344154}.chart-wrap{height:390px;margin-top:12px}.chart-footer{display:flex;justify-content:space-between;color:#687587;font-size:11px;margin-top:8px}.bottom-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}.quote-row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #1b2330;color:#aeb7c4}.quote-row strong{color:#fff}.news-preview a{color:#d8dee8}.mini-news{display:block;padding:12px 0;border-bottom:1px solid #1b2330}.mini-news span{display:block;color:#6f7c8e;font-size:11px;margin-bottom:4px}.mini-news strong{font-size:14px}.news-toolbar{margin:10px 0 18px}.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.news-card{background:#0d1219;border:1px solid #1b2330;border-radius:14px;padding:22px}.news-card h2{font-size:20px;line-height:1.4;margin:16px 0 8px}.news-card p{color:#7f8b9c;font-size:13px}.news-card>a{display:inline-block;margin-top:14px;color:#e5b84b;font-weight:700}.news-meta{display:flex;justify-content:space-between;font-size:11px;color:#748094}.news-meta span{letter-spacing:1px;color:#d2a943}footer{border-top:1px solid #1b2330;margin-top:60px;padding:22px;text-align:center;color:#596576;font-size:11px}@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.hero{display:block}.updated{margin-top:15px}.bottom-grid,.news-grid{grid-template-columns:1fr}.topbar{padding:0 15px;gap:10px}.brand{font-size:13px}.live{display:none}.container{width:min(100% - 24px,1180px)}}@media(max-width:520px){.cards{grid-template-columns:1fr}.hero h1{font-size:28px}.chart-wrap{height:300px}.ranges .range{padding:7px 9px;font-size:11px}}
+/* ========================================
+   GOLD WATCH BANNER SLIDER
+======================================== */
+
+.banner-slider {
+  position: relative;
+  width: 100%;
+  height: 235px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid #242b35;
+  background: #0d1219;
+}
+
+
+/* ตัว Track */
+
+.banner-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform .65s cubic-bezier(.4,0,.2,1);
+}
+
+
+/* Banner แต่ละใบ */
+
+.banner {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  background:
+    radial-gradient(
+      circle at 25% 50%,
+      rgba(210,155,45,.35),
+      transparent 35%
+    ),
+    linear-gradient(
+      100deg,
+      #21170a,
+      #0e1218 70%
+    );
+}
+
+
+/* แสงทองด้านหลัง */
+
+.banner::before {
+  content: "";
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  left: -100px;
+  top: -120px;
+
+  border-radius: 50%;
+
+  background: rgba(220,170,60,.12);
+
+  filter: blur(35px);
+}
+
+
+/* ลายกราฟด้านขวา */
+
+.banner::after {
+  content: "";
+  position: absolute;
+
+  right: 30px;
+  bottom: -80px;
+
+  width: 55%;
+  height: 250px;
+
+  opacity: .22;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 35px,
+      #c79535 36px,
+      transparent 37px
+    );
+
+  transform: skewX(-20deg);
+}
+
+
+/* Banner content */
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+
+  margin-left: 50%;
+  width: 47%;
+
+  padding: 20px 30px;
+}
+
+
+/* label */
+
+.banner-label {
+  margin: 0 0 8px;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  color: #e2b94f;
+}
+
+
+/* หัวข้อ */
+
+.banner h2 {
+  margin: 0;
+
+  font-size: 32px;
+  line-height: 1.12;
+
+  color: #f4f5f7;
+
+  letter-spacing: -1px;
+}
+
+
+.banner h2 span {
+  color: #e2b94f;
+}
+
+
+/* คำอธิบาย */
+
+.banner-content p:not(.banner-label) {
+  max-width: 470px;
+
+  margin: 10px 0 15px;
+
+  color: #aab3bf;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+
+/* ปุ่ม */
+
+.banner-button {
+  display: inline-block;
+
+  padding: 10px 18px;
+
+  border-radius: 9px;
+
+  background: #e5b84b;
+
+  color: #15110a;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  transition: .2s;
+}
+
+
+.banner-button:hover {
+  background: #f3cc70;
+
+  transform: translateY(-1px);
+}
+
+
+/* ========================================
+   GOLD BAR DECORATION
+======================================== */
+
+.gold-bars {
+  position: absolute;
+
+  left: 55px;
+  bottom: 20px;
+
+  width: 330px;
+  height: 150px;
+
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+
+  transform: rotate(-4deg);
+
+  opacity: .85;
+}
+
+
+.gold-bars span {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  writing-mode: vertical-rl;
+
+  width: 65px;
+  height: 125px;
+
+  border-radius: 5px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #9b6b19,
+      #f5d36c,
+      #9d701c
+    );
+
+  color: rgba(65,42,7,.65);
+
+  font-size: 10px;
+  font-weight: 900;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.5);
+}
+
+
+.gold-bars span:nth-child(2) {
+  height: 145px;
+}
+
+
+.gold-bars span:nth-child(3) {
+  height: 105px;
+}
+
+
+/* ========================================
+   DIFFERENT BANNERS
+======================================== */
+
+.banner-2 {
+  background:
+    radial-gradient(
+      circle at 75% 45%,
+      rgba(40,120,190,.25),
+      transparent 35%
+    ),
+    linear-gradient(
+      100deg,
+      #091522,
+      #0d1219
+    );
+}
+
+
+.banner-3 {
+  background:
+    radial-gradient(
+      circle at 70% 45%,
+      rgba(150,105,30,.25),
+      transparent 40%
+    ),
+    linear-gradient(
+      100deg,
+      #17120a,
+      #0d1219
+    );
+}
+
+
+.banner-4 {
+  background:
+    radial-gradient(
+      circle at 75% 40%,
+      rgba(30,150,100,.16),
+      transparent 35%
+    ),
+    linear-gradient(
+      100deg,
+      #091610,
+      #0d1219
+    );
+}
+
+
+/* ========================================
+   SLIDER ARROWS
+======================================== */
+
+.banner-arrow {
+  position: absolute;
+
+  z-index: 5;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255,255,255,.2);
+
+  background: rgba(8,11,16,.65);
+
+  backdrop-filter: blur(8px);
+
+  color: white;
+
+  font-size: 28px;
+
+  line-height: 30px;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+
+.banner-arrow:hover {
+  background: rgba(229,184,75,.9);
+
+  color: #15110a;
+
+  border-color: #e5b84b;
+}
+
+
+.banner-prev {
+  left: 16px;
+}
+
+
+.banner-next {
+  right: 16px;
+}
+
+
+/* ========================================
+   SLIDER DOTS
+======================================== */
+
+.banner-dots {
+  position: absolute;
+
+  z-index: 5;
+
+  bottom: 10px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+
+  gap: 8px;
+}
+
+
+.banner-dot {
+  width: 9px;
+  height: 9px;
+
+  padding: 0;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  background: #66717f;
+
+  cursor: pointer;
+
+  transition: .25s;
+}
+
+
+.banner-dot.active {
+  width: 25px;
+
+  border-radius: 10px;
+
+  background: #e5b84b;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 850px) {
+
+  .banner-slider {
+    height: 220px;
+  }
+
+  .banner-content {
+    margin-left: 35%;
+
+    width: 62%;
+
+    padding: 15px 20px;
+  }
+
+  .banner h2 {
+    font-size: 25px;
+  }
+
+  .gold-bars {
+    left: -30px;
+
+    transform:
+      rotate(-8deg)
+      scale(.75);
+
+    transform-origin: bottom left;
+  }
+
+}
+
+
+@media (max-width: 520px) {
+
+  .banner-slider {
+    height: 250px;
+  }
+
+  .banner-content {
+    margin-left: 0;
+
+    width: 100%;
+
+    padding:
+      25px 35px 35px 80px;
+  }
+
+  .banner h2 {
+    font-size: 24px;
+  }
+
+  .banner-content p:not(.banner-label) {
+    font-size: 11px;
+  }
+
+  .banner-button {
+    font-size: 11px;
+
+    padding: 8px 13px;
+  }
+
+  .gold-bars {
+    left: -80px;
+    opacity: .35;
+  }
+
+  .banner-arrow {
+    width: 32px;
+    height: 32px;
+
+    font-size: 22px;
+  }
+
+  /* ========================================
+   FOOTER
+======================================== */
+
+.site-footer {
+  margin-top: 70px;
+
+  border-top: 1px solid #202733;
+
+  background: #080c11;
+
+  color: #7f8b9a;
+}
+
+
+/* แถวหลัก */
+
+.footer-inner {
+  max-width: 1180px;
+
+  margin: auto;
+
+  min-height: 85px;
+
+  padding: 22px 25px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 25px;
+}
+
+
+/* Logo */
+
+.footer-brand {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: #e5b84b;
+
+  letter-spacing: 1px;
+
+  white-space: nowrap;
+}
+
+
+.footer-brand span {
+  font-size: 18px;
+}
+
+
+.footer-brand strong {
+  font-size: 13px;
+
+  color: #dbe2ea;
+}
+
+
+/* ข้อมูล */
+
+.footer-info {
+  font-size: 11px;
+
+  text-align: center;
+}
+
+
+.footer-info span {
+  margin: 0 8px;
+
+  color: #414b59;
+}
+
+
+/* แหล่งข้อมูล */
+
+.footer-source {
+  font-size: 11px;
+
+  text-align: right;
+}
+
+
+.footer-source strong {
+  color: #c7d0db;
+}
+
+
+/* Copyright */
+
+.footer-bottom {
+  border-top: 1px solid #151b24;
+
+  padding: 13px;
+
+  text-align: center;
+
+  font-size: 10px;
+
+  color: #566171;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+  .footer-inner {
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    text-align: center;
+
+    gap: 10px;
+
+  }
+
+
+  .footer-source {
+
+    text-align: center;
+
+  }
+
+}
+}

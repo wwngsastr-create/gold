@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gold Watch — ข่าวสาร</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="news.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span>◈</span> GOLD WATCH</a>
+  <nav><a href="index.html">ราคา & กราฟ</a><a class="active" href="news.html">ข่าวสาร</a></nav>
+  <div class="live"><i></i> LIVE</div>
+</header>
+
+<main class="container">
+  <section class="hero compact">
+    <div>
+      <p class="eyebrow">MARKET NEWS</p>
+      <h1>ข่าวสารทองคำ</h1>
+      <p class="muted">ข่าวราคาทอง เศรษฐกิจ และปัจจัยที่กระทบ Gold Spot</p>
+    </div>
+  </section>
+
+  <section class="news-toolbar">
+    <button class="filter active" data-topic="gold">ทองคำ</button>
+    <button class="filter" data-topic="economy">เศรษฐกิจ</button>
+    <button class="filter" data-topic="market">ตลาดโลก</button>
+    <button class="filter" data-topic="all">ทั้งหมด</button>
+  </section>
+
+  <section id="newsGrid" class="news-grid"></section>
+</main>
+<footer>Gold Watch • ข่าวเป็นข้อมูลประกอบการติดตามตลาด ไม่ใช่คำแนะนำการลงทุน</footer>
+</body>
+</html>

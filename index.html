@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Gold Watch — ราคาทอง Real-time</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="topbar">
+
+  <a class="brand" href="index.html">
+    <span>◈</span>
+    GOLD WATCH
+  </a>
+
+  <nav>
+    <a class="active" href="index.html">
+      ราคา & กราฟ
+    </a>
+
+    <a href="news.html">
+      ข่าวสาร
+    </a>
+  </nav>
+
+  <div class="live">
+    <i></i>
+    LIVE
+  </div>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- =========================
+     BANNER SLIDER
+========================= -->
+
+<section class="banner-slider">
+
+  <div
+    class="banner-track"
+    id="bannerTrack"
+  >
+
+
+    <!-- =====================
+         Banner 1
+    ====================== -->
+
+    <article class="banner banner-1">
+
+      <div class="banner-image">
+
+        <div class="gold-bars">
+
+          <span>GOLD</span>
+
+          <span>999.9</span>
+
+          <span>GOLD</span>
+
+        </div>
+
+      </div>
+
+
+      <div class="banner-content">
+
+        <p class="banner-label">
+          GOLD MARKET
+        </p>
+
+        <h2>
+          ลงทุนทองคำ
+          <br>
+          <span>มั่นคง ปลอดภัย</span>
+        </h2>
+
+        <p>
+          ติดตามราคาทองคำแบบเรียลไทม์
+          พร้อมกราฟและข่าวสารครบจบในที่เดียว
+        </p>
+
+        <a
+          href="#gold-price"
+          class="banner-button"
+        >
+          ดูราคาทองคำวันนี้
+        </a>
+
+      </div>
+
+    </article>
+
+
+    <!-- =====================
+         Banner 2
+    ====================== -->
+
+    <article class="banner banner-2">
+
+      <div class="banner-content">
+
+        <p class="banner-label">
+          GOLD SPOT
+        </p>
+
+        <h2>
+          Gold Spot
+          <br>
+          <span>XAU / USD</span>
+        </h2>
+
+        <p>
+          ดูการเคลื่อนไหวของราคาทองคำในตลาดโลก
+          พร้อมข้อมูล Gold Spot
+        </p>
+
+        <a
+          href="#gold-price"
+          class="banner-button"
+        >
+          ดู Gold Spot
+        </a>
+
+      </div>
+
+    </article>
+
+
+    <!-- =====================
+         Banner 3
+    ====================== -->
+
+    <article class="banner banner-3">
+
+      <div class="banner-content">
+
+        <p class="banner-label">
+          MARKET NEWS
+        </p>
+
+        <h2>
+          ข่าวสาร
+          <br>
+          <span>ตลาดทองคำ</span>
+        </h2>
+
+        <p>
+          ติดตามข่าวเศรษฐกิจ ค่าเงิน
+          และปัจจัยที่ส่งผลต่อราคาทองคำ
+        </p>
+
+        <a
+          href="news.html"
+          class="banner-button"
+        >
+          อ่านข่าวล่าสุด
+        </a>
+
+      </div>
+
+    </article>
+
+
+    <!-- =====================
+         Banner 4
+    ====================== -->
+
+    <article class="banner banner-4">
+
+      <div class="banner-content">
+
+        <p class="banner-label">
+          GOLD WATCH
+        </p>
+
+        <h2>
+          ข้อมูลทองคำ
+          <br>
+          <span>ครบในหน้าเดียว</span>
+        </h2>
+
+        <p>
+          ราคาทองไทย Gold Spot และ USD/THB
+          พร้อมข้อมูลตลาด
+        </p>
+
+        <a
+          href="#gold-price"
+          class="banner-button"
+        >
+          เริ่มดูข้อมูล
+        </a>
+
+      </div>
+
+    </article>
+
+  </div>
+
+
+  <!-- =====================
+       Slider Previous
+  ====================== -->
+
+  <button
+    class="banner-arrow banner-prev"
+    id="bannerPrev"
+    type="button"
+    aria-label="สไลด์ก่อนหน้า"
+  >
+    ‹
+  </button>
+
+
+  <!-- =====================
+       Slider Next
+  ====================== -->
+
+  <button
+    class="banner-arrow banner-next"
+    id="bannerNext"
+    type="button"
+    aria-label="สไลด์ถัดไป"
+  >
+    ›
+  </button>
+
+
+  <!-- =====================
+       Slider Dots
+  ====================== -->
+
+  <div
+    class="banner-dots"
+    id="bannerDots"
+  >
+
+    <button
+      class="banner-dot active"
+      data-slide="0"
+      type="button"
+      aria-label="สไลด์ 1"
+    ></button>
+
+    <button
+      class="banner-dot"
+      data-slide="1"
+      type="button"
+      aria-label="สไลด์ 2"
+    ></button>
+
+    <button
+      class="banner-dot"
+      data-slide="2"
+      type="button"
+      aria-label="สไลด์ 3"
+    ></button>
+
+    <button
+      class="banner-dot"
+      data-slide="3"
+      type="button"
+      aria-label="สไลด์ 4"
+    ></button>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+  <div>
+
+    <p class="eyebrow">
+      GOLD MARKET • THAILAND
+    </p>
+
+    <h1>
+      ราคาทองแบบเรียลไทม์
+    </h1>
+
+    <p class="muted">
+      ติดตามทองคำไทย, Gold Spot และ USD/THB ในหน้าเดียว
+    </p>
+
+  </div>
+
+
+  <div class="updated">
+
+    อัปเดตล่าสุด
+
+    <strong id="updatedAt">
+      กำลังโหลด...
+    </strong>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     GOLD PRICE CARDS
+========================= -->
+
+<section
+  class="cards"
+  id="gold-price"
+>
+
+
+  <!-- =====================
+       ทองคำแท่ง
+  ====================== -->
+
+  <article class="card gold">
+
+    <div class="card-title">
+      ทองคำแท่ง 96.5%
+    </div>
+
+    <div
+      class="price"
+      id="barSell"
+    >
+      —
+    </div>
+
+    <div class="sub">
+      ขายออก / บาททองคำ
+    </div>
+
+    <div
+      class="change"
+      id="barChange"
+    >
+      —
+    </div>
+
+  </article>
+
+
+  <!-- =====================
+       ทองรูปพรรณ
+  ====================== -->
+
+  <article class="card">
+
+    <div class="card-title">
+      ทองรูปพรรณ 96.5%
+    </div>
+
+    <div
+      class="price"
+      id="jewelrySell"
+    >
+      —
+    </div>
+
+    <div class="sub">
+      ขายออก / บาททองคำ
+    </div>
+
+    <div
+      class="change"
+      id="jewelryChange"
+    >
+      —
+    </div>
+
+  </article>
+
+
+  <!-- =====================
+       Gold Spot
+  ====================== -->
+
+  <article class="card">
+
+    <div class="card-title">
+      Gold Spot
+    </div>
+
+    <div
+      class="price"
+      id="spot"
+    >
+      —
+    </div>
+
+    <div class="sub">
+      XAU / USD • ต่อ troy oz
+    </div>
+
+    <div
+      class="change"
+      id="spotChange"
+    >
+      —
+    </div>
+
+  </article>
+
+
+  <!-- =====================
+       USD / THB
+  ====================== -->
+
+  <article class="card">
+
+    <div class="card-title">
+      USD / THB
+    </div>
+
+    <div
+      class="price"
+      id="fx"
+    >
+      —
+    </div>
+
+    <div class="sub">
+      อัตราแลกเปลี่ยน
+    </div>
+
+    <div
+      class="change"
+      id="fxChange"
+    >
+      —
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- =========================
+     GOLD THAILAND CHART
+========================= -->
+
+<section
+  class="panel chart-panel"
+  id="gold-chart"
+>
+
+
+  <!-- =====================
+       Chart Header
+  ====================== -->
+
+  <div class="panel-head">
+
+    <div>
+
+      <p class="eyebrow">
+        GOLD 96.5%
+      </p>
+
+      <h2>
+        กราฟราคาทองคำไทย
+      </h2>
+
+      <p class="muted">
+        ราคาทองคำแท่ง 96.5% • บาททองคำ
+      </p>
+
+    </div>
+
+
+    <!-- =================
+         Chart Range
+    ================== -->
+
+    <div class="ranges">
+
+      <button
+        class="range active"
+        data-range="1D"
+        type="button"
+      >
+        1D
+      </button>
+
+      <button
+        class="range"
+        data-range="1W"
+        type="button"
+      >
+        1W
+      </button>
+
+      <button
+        class="range"
+        data-range="1M"
+        type="button"
+      >
+        1M
+      </button>
+
+      <button
+        class="range"
+        data-range="1Y"
+        type="button"
+      >
+        1Y
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================
+       Chart
+  ====================== -->
+
+  <div class="chart-wrap">
+
+    <canvas
+      id="goldChart"
+    ></canvas>
+
+  </div>
+
+
+  <!-- =====================
+       Chart Status
+  ====================== -->
+
+  <div class="chart-footer">
+
+    <span id="chartStatus">
+      ● DEMO • 1D • ราคาทองแท่งวันนี้
+    </span>
+
+    <span>
+      ราคาปัจจุบัน
+      <strong id="chartCurrentPrice">
+        —
+      </strong>
+    </span>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     BOTTOM INFORMATION
+========================= -->
+
+<section class="bottom-grid">
+
+
+  <!-- =====================
+       ราคาทองไทย
+  ====================== -->
+
+  <article class="panel">
+
+    <div class="panel-head">
+
+      <div>
+
+        <p class="eyebrow">
+          THAILAND
+        </p>
+
+        <h2>
+          ราคาทองวันนี้
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <div class="quote-row">
+
+      <span>
+        ทองแท่ง รับซื้อ
+      </span>
+
+      <strong id="barBuy">
+        —
+      </strong>
+
+    </div>
+
+
+    <div class="quote-row">
+
+      <span>
+        ทองแท่ง ขายออก
+      </span>
+
+      <strong id="barSell2">
+        —
+      </strong>
+
+    </div>
+
+
+    <div class="quote-row">
+
+      <span>
+        รูปพรรณ รับซื้อ
+      </span>
+
+      <strong id="jewelryBuy">
+        —
+      </strong>
+
+    </div>
+
+
+    <div class="quote-row">
+
+      <span>
+        รูปพรรณ ขายออก
+      </span>
+
+      <strong id="jewelrySell2">
+        —
+      </strong>
+
+    </div>
+
+  </article>
+
+
+  <!-- =====================
+       ข่าวล่าสุด
+  ====================== -->
+
+  <article class="panel news-preview">
+
+    <div class="panel-head">
+
+      <div>
+
+        <p class="eyebrow">
+          LATEST
+        </p>
+
+        <h2>
+          ข่าวล่าสุด
+        </h2>
+
+      </div>
+
+      <a href="news.html">
+        ดูทั้งหมด →
+      </a>
+
+    </div>
+
+
+    <div id="newsPreview"></div>
+
+  </article>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="site-footer">
+
+  <div class="footer-inner">
+
+
+    <div class="footer-brand">
+
+      <span>◈</span>
+
+      <strong>
+        GOLD WATCH
+      </strong>
+
+    </div>
+
+
+    <div class="footer-info">
+
+      Dashboard ราคาทองคำ
+
+      <span>•</span>
+
+      ข้อมูลสำหรับประกอบการติดตามตลาด
+
+    </div>
+
+
+    <div class="footer-source">
+
+      แหล่งอ้างอิงราคาทองไทย:
+
+      <strong>
+        สมาคมค้าทองคำ
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <div class="footer-bottom">
+
+    © 2026 Gold Watch — Gold Market Dashboard
+
+  </div>
+
+</footer>
+
+
+<!-- =========================
+     BANNER SLIDER SCRIPT
+========================= -->
+
+<script>
+
+const bannerTrack =
+  document.getElementById(
+    "bannerTrack"
+  );
+
+
+const bannerDots =
+  document.querySelectorAll(
+    ".banner-dot"
+  );
+
+
+const bannerPrev =
+  document.getElementById(
+    "bannerPrev"
+  );
+
+
+const bannerNext =
+  document.getElementById(
+    "bannerNext"
+  );
+
+
+let currentSlide = 0;
+
+
+const totalSlides = 4;
+
+
+function showSlide(index) {
+
+  if (index < 0) {
+
+    index =
+      totalSlides - 1;
+
+  }
+
+
+  if (index >= totalSlides) {
+
+    index = 0;
+
+  }
+
+
+  currentSlide =
+    index;
+
+
+  bannerTrack.style.transform =
+    `translateX(-${currentSlide * 100}%)`;
+
+
+  bannerDots.forEach(
+    (dot, i) => {
+
+      dot.classList.toggle(
+        "active",
+        i === currentSlide
+      );
+
+    }
+  );
+
+}
+
+
+if (bannerNext) {
+
+  bannerNext.addEventListener(
+    "click",
+    () => {
+
+      showSlide(
+        currentSlide + 1
+      );
+
+    }
+  );
+
+}
+
+
+if (bannerPrev) {
+
+  bannerPrev.addEventListener(
+    "click",
+    () => {
+
+      showSlide(
+        currentSlide - 1
+      );
+
+    }
+  );
+
+}
+
+
+bannerDots.forEach(
+  dot => {
+
+    dot.addEventListener(
+      "click",
+      () => {
+
+        showSlide(
+          Number(
+            dot.dataset.slide
+          )
+        );
+
+      }
+    );
+
+  }
+);
+
+
+/* =========================
+   Auto Slider
+========================= */
+
+setInterval(
+  () => {
+
+    showSlide(
+      currentSlide + 1
+    );
+
+  },
+  5000
+);
+
+</script>
+
+
+<!-- =========================
+     UPDATE CHART CURRENT PRICE
+========================= -->
+
+<script>
+
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+
+    const priceElement =
+      document.getElementById(
+        "chartCurrentPrice"
+      );
+
+
+    /*
+     * ตรวจสอบราคาทองแท่ง
+     * จาก element ด้านบน
+     */
+
+    const observer =
+      new MutationObserver(
+        () => {
+
+          const barSell =
+            document.getElementById(
+              "barSell"
+            );
+
+
+          if (
+            barSell &&
+            priceElement
+          ) {
+
+            priceElement.textContent =
+              barSell.textContent;
+
+          }
+
+        }
+      );
+
+
+    const barSell =
+      document.getElementById(
+        "barSell"
+      );
+
+
+    if (barSell) {
+
+      observer.observe(
+        barSell,
+        {
+          childList: true,
+          subtree: true
+        }
+      );
+
+
+      if (priceElement) {
+
+        priceElement.textContent =
+          barSell.textContent;
+
+      }
+
+    }
+
+  }
+);
+
+</script>
+
+
+</body>
+</html>
